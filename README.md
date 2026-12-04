@@ -9,6 +9,8 @@ you whether the budget fits, how many hours will be left over, or from which day
 *KAP ist ein Planungswerkzeug für Berater:innen mit Stundenabruf: Reicht der Abruf bis zum
 Projektende, bleiben Stunden übrig, oder ab wann fehlen wie viele? Deutsch und Englisch.*
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="landing/public/screens/overview-en-dark.webp"><img src="landing/public/screens/overview-en-light.webp" alt="KAP on the desktop: the forecast with verdict, equation and tiles, the budget chart and the setup sidebar"></picture>
+
 ## Features
 
 - **Forecast** – verdict in plain words, the ± hours figure and the equation behind it,
@@ -24,6 +26,16 @@ Projektende, bleiben Stunden übrig, oder ab wann fehlen wie viele? Deutsch und 
 - **Setup guide**, explanations for every term, light/dark mode, German and English.
 - **Private** – one HTML file, no server, no account, no tracking. Your plan stays in your
   browser; export/import as JSON (also imports files from the 2022 version).
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="landing/public/screens/calendar-en-dark.webp"><img src="landing/public/screens/calendar-en-light.webp" alt="The planning calendar: every day split into remote, on-site and internal hours, holidays and time off"></picture>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="landing/public/screens/phone-en-dark.webp"><img src="landing/public/screens/phone-en-light.webp" alt="The forecast on a phone" width="250"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="landing/public/screens/phone-day-en-dark.webp"><img src="landing/public/screens/phone-day-en-light.webp" alt="A day in the calendar on a phone" width="250"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="landing/public/screens/guide-en-dark.webp"><img src="landing/public/screens/guide-en-light.webp" alt="The setup guide asking for the hours left" width="300"></picture>
+</p>
+
+<p align="center"><sub>Screenshots show the made-up example project; light or dark follows your GitHub theme.</sub></p>
 
 **Website:** [flndr.github.io/kunden-abruf-planer](https://flndr.github.io/kunden-abruf-planer/) – with a live demo.
 
