@@ -38,6 +38,7 @@ Projektende, bleiben Stunden übrig, oder ab wann fehlen wie viele? Deutsch und 
 <p align="center"><sub>Screenshots show the made-up example project; light or dark follows your GitHub theme.</sub></p>
 
 **Website:** [flndr.github.io/kunden-abruf-planer](https://flndr.github.io/kunden-abruf-planer/) – with a live demo.
+**Online:** [kap.tflndr.com](https://kap.tflndr.com/) – the latest release in your browser; your data stays there too.
 
 ## Use it
 
@@ -64,8 +65,9 @@ bun run landing:screens  # re-take the landing page screenshots from the app
 ```
 
 Every push to `main` that changes the app publishes a release with `kap.html`
-(`.github/workflows/release.yml`); the landing page is deployed to GitHub Pages
-(`.github/workflows/landing-pages.yml`).
+(`.github/workflows/release.yml`) and uploads it to [kap.tflndr.com](https://kap.tflndr.com/) via FTPS
+(`.github/workflows/deploy.yml`, needs the secrets `FTP_HOST`, `FTP_USER`, `FTP_PASSWORD`, `FTP_PATH`);
+the landing page is deployed to GitHub Pages (`.github/workflows/landing-pages.yml`).
 
 Stack: React 19, TypeScript, Vite + vite-plugin-singlefile, Tailwind CSS 4, zustand, feiertagejs,
 react-day-picker; fonts Inter and JetBrains Mono (embedded).

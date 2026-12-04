@@ -1,0 +1,90 @@
+# Puts a released kap.html online at https://kap.tflndr.com/ – uploaded via FTPS to the web server
+# as index.html. Called by release.yml after every published release, and by hand
+# (Actions → Deploy to web server → Run workflow; empty tag = the latest release).
+#
+# Needs the repository secrets FTP_HOST, FTP_USER, FTP_PASSWORD and FTP_PATH (Settings → Secrets
+# and variables → Actions; FTP_PATH may also be a repository variable). FTP_PATH is the folder the
+# subdomain serves (e.g. "/httpdocs/kap"); only its index.html is replaced. Without the secrets the
+# job only reports "not configured". Explicit FTPS (TLS) with certificate check; plain FTP is refused.
+
+name: Deploy to web server
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: Release tag to deploy (empty = latest release)
+        type: string
+        required: false
+        default: ''
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to deploy (empty = latest release)
+        type: string
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+# One upload at a time; a running one is not cancelled.
+concurrency:
+  group: deploy-web
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Upload via FTPS
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read # download the release asset
+    environment:
+      name: web
+      url: https://kap.tflndr.com/
+    env:
+      FTP_HOST: ${{ secrets.FTP_HOST }}
+      FTP_USER: ${{ secrets.FTP_USER }}
+      LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      FTP_PATH: ${{ secrets.FTP_PATH || vars.FTP_PATH }}
+    steps:
+      - name: Check configuration
+        id: config
+        run: |
+          if [ -z "$FTP_HOST" ] || [ -z "$FTP_USER" ] || [ -z "$LFTP_PASSWORD" ] || [ -z "$FTP_PATH" ]; then
+            echo "::notice title=Not deployed::The secrets FTP_HOST, FTP_USER, FTP_PASSWORD and FTP_PATH are not (all) set."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download kap.html from the release
+        if: steps.config.outputs.configured == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          # Without a tag, gh downloads from the latest release.
+          gh release download ${TAG:+"$TAG"} --repo "$GITHUB_REPOSITORY" --pattern kap.html
+          test -s kap.html
+          echo "Release: ${TAG:-latest} · $(du -h kap.html | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload via FTPS
+        if: steps.config.outputs.configured == 'true'
+        run: |
+          sudo apt-get install -y --no-install-recommends lftp > /dev/null
+          # One command per line in a script file: a multi-line -e string makes lftp skip the host.
+          cat > deploy.lftp <<LFTP
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate true
+          set cmd:fail-exit true
+          open --env-password -u "$FTP_USER" "$FTP_HOST"
+          mkdir -pf "$FTP_PATH"
+          cd "$FTP_PATH"
+          put kap.html -o index.html
+          quit
+          LFTP
+          lftp -f deploy.lftp
+          echo "Online: https://kap.tflndr.com/" >> "$GITHUB_STEP_SUMMARY"

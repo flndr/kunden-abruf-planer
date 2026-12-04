@@ -4,7 +4,8 @@
 #
 # Release "Build <n>" (tag build-<n>) with the asset kap.html – the whole app in one file. It is
 # marked latest, so https://github.com/flndr/kunden-abruf-planer/releases/latest/download/kap.html
-# (the landing page's download button) always points to the newest build.
+# (the landing page's download button) always points to the newest build. Afterwards deploy.yml
+# puts the same file online at https://kap.tflndr.com/ (if the FTP secrets are set).
 #
 # Every action is pinned to a full commit SHA (version in the comment), like in the owner's other
 # projects; look up a SHA with `gh api repos/<owner>/<action>/git/ref/tags/<version>`.
@@ -103,7 +104,7 @@ jobs:
             echo "**kap.html** – download it and open it in your browser. No installation, no account, works offline."
             echo "*Herunterladen und im Browser öffnen – keine Installation, kein Konto, läuft auch offline.*"
             echo
-            echo "More: https://flndr.github.io/kunden-abruf-planer/"
+            echo "Online: https://kap.tflndr.com/ · More: https://flndr.github.io/kunden-abruf-planer/"
             echo
             echo "### Changes"
             git log --no-merges --format='- %s' -n 30 "$range"
@@ -120,3 +121,15 @@ jobs:
               --latest
           fi
           echo "Released: $(gh release view "$tag" --json url -q .url)" >> "$GITHUB_STEP_SUMMARY"
+
+  # The released file goes online at https://kap.tflndr.com/ (deploy.yml; skipped without FTP secrets).
+  deploy:
+    name: Deploy to kap.tflndr.com
+    needs: release
+    if: ${{ !inputs.dry_run }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/deploy.yml
+    with:
+      tag: build-${{ github.run_number }}
+    secrets: inherit

@@ -98,7 +98,9 @@ landing/                     the landing page (GitHub Pages): src/Landing.tsx (s
                              public/screens/ (screenshots of the app, committed) – shares the app's styles,
                              components and engine via ../src (live demo = real computePlan)
 .github/workflows/           release.yml (push to main → checks + build → release "Build n" with kap.html, latest),
-                             landing-pages.yml (push to main → build landing → GitHub Pages)
+                             landing-pages.yml (push to main → build landing → GitHub Pages),
+                             deploy.yml (after each release, or by hand → kap.html as index.html via FTPS
+                             to https://kap.tflndr.com/; secrets FTP_HOST/FTP_USER/FTP_PASSWORD/FTP_PATH)
 scripts/                     unit-gap-font.ts, landing-screens.ts (playwright-core + sharp → landing/public/screens)
 docs/                        see §7
 ```
@@ -125,6 +127,7 @@ Data flow: UI → `usePlan` actions → `selectInput` → `computePlan` (cached 
   publishes release `build-<n>` with `kap.html` (marked latest – the landing page links
   `releases/latest/download/kap.html`); landing/docs-only pushes don't release.
   `landing-pages.yml` deploys the landing page to https://flndr.github.io/kunden-abruf-planer/.
+  `deploy.yml` puts each release online at https://kap.tflndr.com/ (the landing page's "try it online").
 
 ## 6. Rules
 

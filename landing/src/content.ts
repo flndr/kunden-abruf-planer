@@ -5,6 +5,8 @@
  */
 
 export const REPO = 'https://github.com/flndr/kunden-abruf-planer';
+/** The latest release, online (deploy.yml uploads every release there). */
+export const APP_URL = 'https://kap.tflndr.com/';
 export const DOWNLOAD = `${REPO}/releases/latest/download/kap.html`;
 export const RELEASES = `${REPO}/releases`;
 export const CALCULATION_DOC = `${REPO}/blob/main/docs/CALCULATION.md`;
@@ -18,7 +20,7 @@ const de = {
     lead:
       '**KAP** rechnet jeden Tag deines Projekts durch – Remote, Vor Ort, Urlaub, Feiertage – und sagt dir, ob die Stunden reichen, wie viele übrig bleiben oder ab wann du auf der Bank sitzt. **Eine einzige HTML-Datei**: kein Server, kein Konto, keine Cloud.',
     download: 'kap.html herunterladen',
-    tryIt: 'Gleich hier ausprobieren',
+    tryIt: 'Online ausprobieren',
     note: 'Chrome, Edge, Firefox, Safari · läuft auch offline ·',
     versions: 'Alle Versionen',
     caption: 'Alle Bildschirmfotos zeigen das erfundene Beispielprojekt.',
@@ -115,11 +117,12 @@ const de = {
     title: ['In drei Schritten', 'zur Prognose.'],
     lead: 'Zum Ansehen startet KAP mit einem erfundenen Beispielprojekt – dein eigenes richtest du danach mit dem Assistenten ein.',
     steps: [
-      ['Herunterladen', 'Unter Releases die Datei kap.html herunterladen.'],
+      ['Herunterladen', 'Unter Releases die Datei kap.html herunterladen – oder KAP online unter kap.tflndr.com öffnen.'],
       ['Doppelklick', 'Sie öffnet sich in deinem Browser – Chrome, Edge, Firefox oder Safari.'],
       ['Einrichten', 'Der Assistent führt dich durch Zeitraum, Reststunden und Arbeitswoche.'],
     ],
     source: 'Quellcode auf GitHub',
+    online: 'Online öffnen',
   },
   history:
     '**Über diese Version:** KAP ist die überarbeitete Fassung des ursprünglichen Kunden-Abruf-Planers von 2022 – mit derselben Rechnung, neu gebaut. Pläne der alten Version lassen sich übernehmen.',
@@ -145,7 +148,7 @@ const en: Content = {
     lead:
       '**KAP** works through every day of your project – remote, on-site, time off, public holidays – and tells you whether the hours will last, how many will be left over, or from when you’ll be on the bench. **A single HTML file**: no server, no account, no cloud.',
     download: 'Download kap.html',
-    tryIt: 'Try it right here',
+    tryIt: 'Try it online',
     note: 'Chrome, Edge, Firefox, Safari · works offline ·',
     versions: 'All versions',
     caption: 'All screenshots show the made-up example project.',
@@ -242,11 +245,12 @@ const en: Content = {
     title: ['Three steps', 'to your forecast.'],
     lead: 'KAP opens with a made-up example project to look around – then the guide sets up your own.',
     steps: [
-      ['Download', 'Download kap.html from the releases.'],
+      ['Download', 'Download kap.html from the releases – or open KAP online at kap.tflndr.com.'],
       ['Double-click', 'It opens in your browser – Chrome, Edge, Firefox or Safari.'],
       ['Set up', 'The guide takes you through period, hours left and working week.'],
     ],
     source: 'Source on GitHub',
+    online: 'Open online',
   },
   history:
     '**About this version:** KAP is the updated version of the original Kunden-Abruf-Planer from 2022 – the same calculation, rebuilt. Plans from the old version can be imported.',

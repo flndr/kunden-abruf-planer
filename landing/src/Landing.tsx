@@ -11,7 +11,7 @@ import { Button, DateField, Field, NumberField, Segmented, Select } from '../../
 import { cx } from '../../src/ui/cx';
 import { Icon, type IconName } from '../../src/ui/Icon';
 import { useMediaQuery } from '../../src/ui/overlay';
-import { content, CALCULATION_DOC, DOWNLOAD, RELEASES, REPO, type Content } from './content';
+import { content, APP_URL, CALCULATION_DOC, DOWNLOAD, RELEASES, REPO, type Content } from './content';
 
 /* ---------- small helpers ---------- */
 
@@ -230,7 +230,7 @@ function Hero() {
               <Icon name="download" size={18} />
               {c.hero.download}
             </a>
-            <a href="#prognose" className={linkButton.secondary}>
+            <a href={APP_URL} className={linkButton.secondary}>
               <Icon name="sparkles" size={17} />
               {c.hero.tryIt}
             </a>
@@ -494,6 +494,10 @@ export function Landing() {
             <a href={DOWNLOAD} className={linkButton.primary}>
               <Icon name="download" size={18} />
               {c.hero.download}
+            </a>
+            <a href={APP_URL} className={linkButton.secondary}>
+              <Icon name="sparkles" size={17} />
+              {c.start.online}
             </a>
             <a href={REPO} className={linkButton.secondary}>
               <Icon name="github" size={17} />
