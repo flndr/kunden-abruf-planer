@@ -123,7 +123,7 @@ const en = {
     },
     averageDay: {
       title: 'Average day',
-      body: 'Your weekly hours divided by 5. KAP uses it to turn hours into days and to count days off and the time you are due to work – just like the original KAP.',
+      body: 'Your weekly hours divided by 5. KAP uses it to turn hours into days and to count days off and the time you are due to work.',
     },
     order: {
       title: 'Order of use',
@@ -263,7 +263,7 @@ const de: CommonMessages = {
     },
     averageDay: {
       title: 'Durchschnittstag',
-      body: 'Deine Wochenstunden geteilt durch 5. Damit rechnet KAP Stunden in Tage um und zählt freie Tage und deine Soll-Arbeitszeit – wie das ursprüngliche KAP.',
+      body: 'Deine Wochenstunden geteilt durch 5. Damit rechnet KAP Stunden in Tage um und zählt freie Tage und deine Soll-Arbeitszeit.',
     },
     order: {
       title: 'Reihenfolge',

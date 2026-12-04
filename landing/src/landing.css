@@ -1,0 +1,18 @@
+/*
+ * The app's design system (tokens, fonts, Tailwind theme). The build's root is landing/, so
+ * Tailwind is told to scan the app's sources too – the shared components take their classes there.
+ */
+@import '../../src/index.css';
+@source '../';
+@source '../../src';
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
