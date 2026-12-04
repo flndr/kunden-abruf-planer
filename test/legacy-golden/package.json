@@ -1,0 +1,14 @@
+{
+  "name": "kap-legacy-golden",
+  "private": true,
+  "type": "module",
+  "description": "Runs the unmodified 2022 KAP engine (React/persistence stripped) to produce golden-master outputs for the rewrite.",
+  "scripts": {
+    "golden": "TZ=Europe/Berlin bun golden.ts"
+  },
+  "dependencies": {
+    "date-fns": "2.28.0",
+    "feiertagejs": "1.3.2",
+    "mobx": "6.5.0"
+  }
+}

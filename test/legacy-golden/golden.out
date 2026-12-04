@@ -1,0 +1,61 @@
+=== G1 defaults
+Abruf: gesamt 880.00h/110.00d | -VorOrtGeplant 0.00h/0.00d | =Rest 880.00h/110.00d | -Remote 580.00h/72.50d | -VorOrtRest 300.00h/37.50d | =Reststunden 0.00h/0.00d
+Rest: gesamt 1472.00h/184.00d | -FeierWE 456.00h/57.00d | -Urlaub 0.00h/0.00d | =ZuArbeiten 1016.00h/127.00d | -abgerufen 880.00h/110.00d | -ExternGeplant 0.00h/0.00d | =Saldo 136.00h/17.00d
+hidden: gearbeitet 1016.00h/127.00d externRest 136.00h/17.00d
+tile1: ausgeschoepft | tile2: 17 Rest-Tage / 136 h | tile3: 1.7 Tage/Woche, 34%
+istLetzterTagRZ=2022-08-15 istLetzterTagSZ=2022-10-07 days=184
+calendar headers: 2022-05:168.00h/21d 2022-06:160.00h/20d 2022-07:168.00h/21d 2022-08:184.00h/23d 2022-09:176.00h/22d 2022-10:160.00h/20d
+2022-08-11 - zu=8 gear=8 rz=8 vG=0 vR=0 xG=0 xR=0 url=0
+2022-08-12 - zu=8 gear=8 rz=8 vG=0 vR=0 xG=0 xR=0 url=0
+2022-08-13 F zu=0 gear=0 rz=0 vG=0 vR=0 xG=0 xR=0 url=0
+2022-08-14 F zu=0 gear=0 rz=0 vG=0 vR=0 xG=0 xR=0 url=0
+2022-08-15 - zu=8 gear=8 rz=4 vG=0 vR=4 xG=0 xR=0 url=0 LRZ
+2022-08-16 - zu=8 gear=8 rz=0 vG=0 vR=8 xG=0 xR=0 url=0
+=== G2 mixed termine
+Abruf: gesamt 420.00h/52.50d | -VorOrtGeplant 128.00h/16.00d | =Rest 292.00h/36.50d | -Remote 300.00h/37.50d | -VorOrtRest -8.00h/-1.00d | =Reststunden 0.00h/0.00d
+Rest: gesamt 976.00h/122.00d | -FeierWE 288.00h/36.00d | -Urlaub 80.00h/10.00d | =ZuArbeiten 608.00h/76.00d | -abgerufen 420.00h/52.50d | -ExternGeplant 36.00h/4.50d | =Saldo 152.00h/19.00d
+hidden: gearbeitet 608.00h/76.00d externRest 160.00h/20.00d
+tile1: ausgeschoepft | tile2: 19 Rest-Tage / 152 h | tile3: 1.4 Tage/Woche, 29%
+istLetzterTagRZ=2022-08-30 istLetzterTagSZ=2022-06-01 days=122
+calendar headers: 2022-06:160.00h/20d 2022-07:168.00h/21d 2022-08:104.00h/23d 2022-09:176.00h/22d
+2022-06-01 - zu=8 gear=8 rz=0 vG=8 vR=-8 xG=0 xR=16 url=0 LSZ
+2022-06-02 - zu=8 gear=8 rz=8 vG=0 vR=0 xG=0 xR=0 url=0
+2022-06-03 - zu=8 gear=8 rz=8 vG=0 vR=0 xG=0 xR=0 url=0
+2022-06-04 F zu=0 gear=0 rz=0 vG=0 vR=0 xG=0 xR=0 url=0
+2022-06-05 F zu=0 gear=0 rz=0 vG=0 vR=0 xG=0 xR=0 url=0
+2022-06-06 F zu=0 gear=0 rz=0 vG=0 vR=0 xG=0 xR=0 url=0
+2022-06-07 - zu=8 gear=8 rz=8 vG=0 vR=0 xG=0 xR=0 url=0
+2022-06-08 - zu=8 gear=8 rz=0 vG=8 vR=0 xG=0 xR=0 url=0
+=== G3 uneven week, year crossing, EXTERN on RZ-transition day
+Abruf: gesamt 100.00h/12.50d | -VorOrtGeplant 9.00h/1.13d | =Rest 91.00h/11.38d | -Remote 60.00h/7.50d | -VorOrtRest 31.00h/3.88d | =Reststunden 0.00h/0.00d
+Rest: gesamt 208.00h/26.00d | -FeierWE 64.00h/8.00d | -Urlaub 8.00h/1.00d | =ZuArbeiten 136.00h/17.00d | -abgerufen 100.00h/12.50d | -ExternGeplant 3.00h/0.38d | =Saldo 33.00h/4.13d
+hidden: gearbeitet 143.00h/17.88d externRest 43.00h/5.38d
+tile1: ausgeschoepft | tile2: 4 Rest-Tage / 33 h | tile3: 2.0 Tage/Woche, 40%
+istLetzterTagRZ=2022-12-29 istLetzterTagSZ=2023-01-04 days=26
+calendar headers: 2022-12:64.00h/9d 2023-01:72.00h/9d
+2022-12-27 - zu=8 gear=9 rz=9 vG=0 vR=0 xG=0 xR=0 url=0
+2022-12-28 - zu=8 gear=9 rz=9 vG=0 vR=0 xG=0 xR=0 url=0
+2022-12-29 - zu=8 gear=9 rz=2 vG=0 vR=7 xG=3 xR=0 url=0 LRZ
+2022-12-30 U zu=0 gear=0 rz=0 vG=0 vR=0 xG=0 xR=0 url=8
+2022-12-31 F zu=0 gear=0 rz=0 vG=0 vR=0 xG=0 xR=0 url=0
+2023-01-01 F zu=0 gear=0 rz=0 vG=0 vR=0 xG=0 xR=0 url=0
+2023-01-02 - zu=8 gear=9 rz=0 vG=0 vR=9 xG=0 xR=0 url=0
+2023-01-03 - zu=8 gear=9 rz=0 vG=0 vR=9 xG=0 xR=0 url=0
+=== G4 VORORT > SZ, Aug15-Sunday, EXTERN>day
+Abruf: gesamt 108.00h/13.50d | -VorOrtGeplant 16.00h/2.00d | =Rest 92.00h/11.50d | -Remote 100.00h/12.50d | -VorOrtRest -8.00h/-1.00d | =Reststunden 0.00h/0.00d
+Rest: gesamt 240.00h/30.00d | -FeierWE 56.00h/7.00d | -Urlaub 0.00h/0.00d | =ZuArbeiten 184.00h/23.00d | -abgerufen 108.00h/13.50d | -ExternGeplant 10.00h/1.25d | =Saldo 66.00h/8.25d
+hidden: gearbeitet 176.00h/22.00d externRest 66.00h/8.25d
+tile1: ausgeschoepft | tile2: 8 Rest-Tage / 66 h | tile3: 0.4 Tage/Woche, 7%
+istLetzterTagRZ=2027-08-23 istLetzterTagSZ=2027-08-02 days=30
+calendar headers: 2027-08:184.00h/23d
+2027-08-02 - zu=8 gear=8 rz=8 vG=0 vR=-8 xG=0 xR=16 url=0 LSZ
+2027-08-03 - zu=8 gear=8 rz=8 vG=0 vR=0 xG=0 xR=0 url=0
+2027-08-04 - zu=8 gear=8 rz=0 vG=8 vR=0 xG=0 xR=0 url=0
+2027-08-05 - zu=8 gear=8 rz=0 vG=8 vR=0 xG=0 xR=0 url=0
+=== G5 float residue 38.5h
+Abruf: gesamt 275.00h/35.71d | -VorOrtGeplant 0.00h/0.00d | =Rest 275.00h/35.71d | -Remote 125.00h/16.23d | -VorOrtRest 150.00h/19.48d | =Reststunden 0.00h/0.00d
+Rest: gesamt 1409.10h/183.00d | -FeierWE 431.20h/56.00d | -Urlaub 0.00h/0.00d | =ZuArbeiten 977.90h/127.00d | -abgerufen 275.00h/35.71d | -ExternGeplant 0.00h/0.00d | =Saldo 702.90h/91.29d
+hidden: gearbeitet 977.90h/127.00d externRest 702.90h/91.29d
+tile1: NICHT ausgeschoepft, 2.842170943040401e-14 h | tile2: 91 Rest-Tage / 703 h | tile3: 2.7 Tage/Woche, 55%
+istLetzterTagRZ=2022-05-24 istLetzterTagSZ=2022-06-23 days=183
+calendar headers: 2022-05:161.70h/21d 2022-06:154.00h/20d 2022-07:161.70h/21d 2022-08:177.10h/23d 2022-09:169.40h/22d 2022-10:154.00h/20d

@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+/* Theme is chosen via <html data-theme="light|dark"> (prefs store resolves "system"). */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* ---------- Design tokens ---------- */
+:root {
+  color-scheme: light;
+  --c-page: #f5f5f6;
+  --c-surface: #ffffff;
+  --c-surface-2: #f1f1f3;
+  --c-surface-3: #e8e8eb;
+  --c-line: #e4e4e7;
+  --c-line-strong: #c9c9cf;
+  --c-ink: #18181b;
+  --c-ink-2: #55555e;
+  --c-ink-3: #6b6b74; /* ≥ 4.5:1 on page, surface and surface-2 */
+  --c-primary: #18181b;
+  --c-on-primary: #ffffff;
+  --c-focus: #257de0;
+
+  /* Category colours – validated colour-blind safe (dataviz validator, all pairs). */
+  --c-remote: #00b894;
+  --c-onsite: #f47230;
+  --c-internal: #257de0;
+  --c-vacation: #9b9ba3;
+  --c-vacation-bg: #ececef;
+
+  /* Status – always paired with icon + label. Owner's choice "A – Ampel, getönt" (2026-12-04):
+     tinted surfaces, hues kept clear of the hour types (grass green ≠ remote teal,
+     gold ≠ on-site orange, crimson ≠ orange). Text colours pass 4.5:1 on their -bg. */
+  --c-good: #376b0f;
+  --c-good-bg: #edf7e4;
+  --c-good-line: #c3e2a5;
+  --c-warning: #745200;
+  --c-warning-bg: #fff5d1;
+  --c-warning-line: #ecd58a;
+  --c-critical: #a3153a;
+  --c-critical-bg: #fdecef;
+  --c-critical-line: #f1c0ca;
+
+  --shadow-pop: 0 10px 30px -10px rgb(0 0 0 / 0.25), 0 2px 6px rgb(0 0 0 / 0.08);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --c-page: #0d0e10;
+  --c-surface: #17181b;
+  --c-surface-2: #1f2024;
+  --c-surface-3: #2a2b30;
+  --c-line: #2a2b30;
+  --c-line-strong: #3d3e45;
+  --c-ink: #efeff1;
+  --c-ink-2: #a5a5ae;
+  --c-ink-3: #8b8b94; /* ≥ 4.5:1 on page, surface and surface-2 */
+  --c-primary: #efeff1;
+  --c-on-primary: #17181b;
+  --c-focus: #338ced;
+
+  --c-remote: #00a888;
+  --c-onsite: #e76624;
+  --c-internal: #338ced;
+  --c-vacation: #6f6f78;
+  --c-vacation-bg: #26272c;
+
+  --c-good: #9bd46e;
+  --c-good-bg: #16230f;
+  --c-good-line: #2c4719;
+  --c-warning: #f2c94c;
+  --c-warning-bg: #272010;
+  --c-warning-line: #4f4117;
+  --c-critical: #ff8a9e;
+  --c-critical-bg: #2b1418;
+  --c-critical-line: #55222d;
+
+  --shadow-pop: 0 14px 40px -12px rgb(0 0 0 / 0.7), 0 2px 8px rgb(0 0 0 / 0.4);
+}
+
+@theme inline {
+  /* Owner's choice "T1": Inter for text, JetBrains Mono for values and small text. Both embedded. */
+  --font-sans: "KAP Unit Gap", "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "KAP Unit Gap", "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --color-page: var(--c-page);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-surface-3: var(--c-surface-3);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
+  --color-ink: var(--c-ink);
+  --color-ink-2: var(--c-ink-2);
+  --color-ink-3: var(--c-ink-3);
+  --color-primary: var(--c-primary);
+  --color-on-primary: var(--c-on-primary);
+  --color-focus: var(--c-focus);
+
+  --color-remote: var(--c-remote);
+  --color-onsite: var(--c-onsite);
+  --color-internal: var(--c-internal);
+  --color-vacation: var(--c-vacation);
+  --color-vacation-bg: var(--c-vacation-bg);
+
+  --color-good: var(--c-good);
+  --color-good-bg: var(--c-good-bg);
+  --color-good-line: var(--c-good-line);
+  --color-warning: var(--c-warning);
+  --color-warning-bg: var(--c-warning-bg);
+  --color-warning-line: var(--c-warning-line);
+  --color-critical: var(--c-critical);
+  --color-critical-bg: var(--c-critical-bg);
+  --color-critical-line: var(--c-critical-line);
+
+  --shadow-pop: var(--shadow-pop);
+}
+
+/* ---------- Fonts (latin subset, variable weight; inlined into the single file) ---------- */
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+/* Value–unit gap (owner's choice "E1", 2026-12-04): values and units are joined by a narrow
+   no-break space U+202F (src/i18n/format.ts UNIT_GAP). This 1.5 KB face (scripts/unit-gap-font.ts)
+   has only that glyph, 1em wide; size-adjust sets the gap – 20% = 0.2em – equally in the
+   monospace and the text face, wherever a value is printed. Tune the gap here. */
+@font-face {
+  font-family: "KAP Unit Gap";
+  src: url("./assets/unit-gap.otf") format("opentype");
+  unicode-range: U+202F;
+  size-adjust: 20%;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    background: var(--c-page);
+    color: var(--c-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply font-sans text-[14px] leading-normal;
+    min-height: 100dvh;
+  }
+  :focus-visible {
+    outline: 2px solid var(--c-focus);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--c-focus) 30%, transparent);
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  /* T1: small text (captions, hints, subtitles, legends, axis labels) is set in the mono face.
+     Element-scoped, so buttons, pills and controls with small text keep the text face;
+     an explicit font-sans/font-mono utility always wins (utilities layer). */
+  :is(p, li, dt, dd, small, figcaption, td, th, text):is(.text-xs, .text-\[11px\], .text-\[12px\]) {
+    font-family: var(--font-mono);
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.45);
+    backdrop-filter: blur(2px);
+  }
+}
+
+/* ---------- Utilities ---------- */
+/* Values (hours, dates, day numbers, inputs): mono face, tabular digits. */
+@utility tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Time off: neutral fill with a 45° hatch (texture, not colour, carries identity). */
+@utility hatch-vacation {
+  background-color: var(--c-vacation-bg);
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--c-vacation) 0 1.5px,
+    transparent 1.5px 5px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  html, body { background: #fff; }
+  .no-print { display: none !important; }
+}
