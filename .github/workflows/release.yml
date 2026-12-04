@@ -1,0 +1,122 @@
+# Builds the app and publishes it as a GitHub Release: on every push to main that changes the app
+# (not for landing-page- or docs-only pushes), and by hand (Actions → Release → Run workflow;
+# with dry_run everything is checked and built, but nothing is published).
+#
+# Release "Build <n>" (tag build-<n>) with the asset kap.html – the whole app in one file. It is
+# marked latest, so https://github.com/flndr/kunden-abruf-planer/releases/latest/download/kap.html
+# (the landing page's download button) always points to the newest build.
+#
+# Every action is pinned to a full commit SHA (version in the comment), like in the owner's other
+# projects; look up a SHA with `gh api repos/<owner>/<action>/git/ref/tags/<version>`.
+
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'landing/**'
+      - 'docs/**'
+      - '**/*.md'
+      - 'scripts/landing-screens.ts'
+      - 'vite.landing.config.ts'
+      - '.github/workflows/landing-pages.yml'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Check and build everything, but publish no release
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# One release at a time; a running one is not cancelled.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Check, build and publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # create the release and upload kap.html
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the release notes list the commits since the last push
+          persist-credentials: false
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: '1.4.4' # as on the development machine (bun --version)
+
+      - name: Install dependencies
+        run: |
+          bun install --frozen-lockfile
+          (cd test/legacy-golden && bun install --frozen-lockfile)
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: Unit tests
+        run: bun test src
+
+      - name: Compare with the 2022 calculation
+        run: bun run test:legacy
+
+      - name: Build kap.html
+        env:
+          KAP_BUILD: ${{ github.run_number }}
+        run: |
+          bun run build
+          cp dist/index.html kap.html
+          echo "kap.html: $(du -h kap.html | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the build (also for dry runs)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kap-build-${{ github.run_number }}
+          path: kap.html
+          if-no-files-found: error
+
+      - name: Publish release
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          tag="build-${GITHUB_RUN_NUMBER}"
+          version="$(jq -r .version package.json)"
+          date="$(TZ=Europe/Berlin date +%d.%m.%Y)"
+          # Commits of this push; on the first push (or a manual run) the latest ones.
+          if [ -n "$BEFORE" ] && git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+            range="${BEFORE}..${GITHUB_SHA}"
+          else
+            range="${GITHUB_SHA}"
+          fi
+          {
+            echo "**kap.html** – download it and open it in your browser. No installation, no account, works offline."
+            echo "*Herunterladen und im Browser öffnen – keine Installation, kein Konto, läuft auch offline.*"
+            echo
+            echo "More: https://flndr.github.io/kunden-abruf-planer/"
+            echo
+            echo "### Changes"
+            git log --no-merges --format='- %s' -n 30 "$range"
+          } > notes.md
+          if gh release view "$tag" > /dev/null 2>&1; then
+            # Re-run of the same build: replace the file and the notes.
+            gh release upload "$tag" kap.html --clobber
+            gh release edit "$tag" --notes-file notes.md
+          else
+            gh release create "$tag" kap.html \
+              --target "$GITHUB_SHA" \
+              --title "KAP ${version} · Build ${GITHUB_RUN_NUMBER} · ${date}" \
+              --notes-file notes.md \
+              --latest
+          fi
+          echo "Released: $(gh release view "$tag" --json url -q .url)" >> "$GITHUB_STEP_SUMMARY"

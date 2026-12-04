@@ -1,6 +1,6 @@
 {
   "name": "kap",
-  "version": "2.0.0-preview.1",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "description": "KAP – Kunden-Abruf-Planer: plan a client project's hour budget (remote, on-site, internal) in the browser.",

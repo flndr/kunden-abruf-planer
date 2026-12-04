@@ -94,9 +94,16 @@ src/features/
   io/                        DataMenu (export/import JSON, 2022 import, print, example, clear), importExport.ts
   about/                     "Über KAP"
 test/legacy-golden/          the unmodified 2022 engine + differential test (own package.json)
-scripts/                     unit-gap-font.ts
+landing/                     the landing page (GitHub Pages): src/Landing.tsx (sections), content.ts (DE/EN texts),
+                             public/screens/ (screenshots of the app, committed) – shares the app's styles,
+                             components and engine via ../src (live demo = real computePlan)
+.github/workflows/           release.yml (push to main → checks + build → release "Build n" with kap.html, latest),
+                             landing-pages.yml (push to main → build landing → GitHub Pages)
+scripts/                     unit-gap-font.ts, landing-screens.ts (playwright-core + sharp → landing/public/screens)
 docs/                        see §7
 ```
+
+Version: `package.json` version + `KAP_BUILD` (the release run number) → `__APP_VERSION__`, shown in "Über KAP".
 
 Data flow: UI → `usePlan` actions → `selectInput` → `computePlan` (cached in `store/result.ts`)
 → features read `usePlanResult()` and format with `useI18n().fmt`. The engine never imports UI.
@@ -112,8 +119,12 @@ Data flow: UI → `usePlan` actions → `selectInput` → `computePlan` (cached 
   documented in docs/ENGINE.md §3 and switched off in `test/legacy-golden/differential.test.ts`.
 - UI changes: check in a real browser (light + dark, DE, ~1440 px and 390 px). Headless option:
   playwright-core with `/usr/bin/chromium` (scripts live outside the repo, in `~/.cache/kas-qa`).
-- Releases (planned, docs/PLAN.md §7): GitHub Pages = landing page; the app = `kap.html` attached to
-  a GitHub Release, built by a tag workflow.
+- Landing page: `bun run dev:landing` / `bun run build:landing` (→ `dist-landing/`). After visible app
+  changes re-take its screenshots: `bun run landing:screens` (fixed demo date, DE/EN × light/dark).
+- Publishing: push to `main`. `release.yml` runs typecheck, both test suites and the build, then
+  publishes release `build-<n>` with `kap.html` (marked latest – the landing page links
+  `releases/latest/download/kap.html`); landing/docs-only pushes don't release.
+  `landing-pages.yml` deploys the landing page to https://flndr.github.io/kunden-abruf-planer/.
 
 ## 6. Rules
 

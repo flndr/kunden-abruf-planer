@@ -1,0 +1,88 @@
+# Publishes the landing page (landing/) on GitHub Pages: on every push to main that touches the
+# page or what it shows (the app's styles, components and calculation are shared), and by hand
+# (Actions → Landing page → Run workflow). The app itself is released by release.yml.
+# One-time setup: Settings → Pages → Build and deployment → Source "GitHub Actions".
+# Screenshots are committed (landing/public/screens, made with `bun run landing:screens`).
+#
+# Every action is pinned to a full commit SHA (version in the comment), as in release.yml.
+
+name: Landing page
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'landing/**'
+      - 'src/**'
+      - 'package.json'
+      - 'bun.lock'
+      - 'vite.landing.config.ts'
+      - '.github/workflows/landing-pages.yml'
+  workflow_dispatch:
+
+# Read only by default; what a job needs more is listed there.
+permissions:
+  contents: read
+
+# One deployment at a time; a running one is not cancelled.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read # check out
+      pages: read # configure-pages reads the page settings
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: '1.4.4'
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: Build
+        run: bun run build:landing
+
+      - name: Set up GitHub Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Upload the page
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist-landing
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write # publish the page
+      id-token: write # proof (OIDC) that the deployment comes from this workflow
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      - name: Address in the summary
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          echo "Landing page published: $PAGE_URL" >> "$GITHUB_STEP_SUMMARY"

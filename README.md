@@ -25,11 +25,13 @@ Projektende, bleiben Stunden übrig, oder ab wann fehlen wie viele? Deutsch und 
 - **Private** – one HTML file, no server, no account, no tracking. Your plan stays in your
   browser; export/import as JSON (also imports files from the 2022 version).
 
+**Website:** [flndr.github.io/kunden-abruf-planer](https://flndr.github.io/kunden-abruf-planer/) – with a live demo.
+
 ## Use it
 
-From the first v2 release on: download `kap.html` from
-[GitHub Releases](https://github.com/flndr/kunden-abruf-planer/releases) and open it in your browser – that's all
-(works offline).
+Download [`kap.html`](https://github.com/flndr/kunden-abruf-planer/releases/latest/download/kap.html)
+(latest [release](https://github.com/flndr/kunden-abruf-planer/releases)) and open it in your browser – that's
+all (works offline).
 
 Or build it yourself (needs [Bun](https://bun.sh)):
 
@@ -41,11 +43,17 @@ bun run build        # → dist/index.html, the whole app in one file
 ## Development
 
 ```sh
-bun run dev          # Vite dev server
-bun run typecheck    # TypeScript
-bun test src         # unit tests
-bun run test:legacy  # differential test against the original 2022 calculation
+bun run dev              # Vite dev server
+bun run typecheck        # TypeScript
+bun test src             # unit tests
+bun run test:legacy      # differential test against the original 2022 calculation
+bun run dev:landing      # the landing page (landing/), build: bun run build:landing
+bun run landing:screens  # re-take the landing page screenshots from the app
 ```
+
+Every push to `main` that changes the app publishes a release with `kap.html`
+(`.github/workflows/release.yml`); the landing page is deployed to GitHub Pages
+(`.github/workflows/landing-pages.yml`).
 
 Stack: React 19, TypeScript, Vite + vite-plugin-singlefile, Tailwind CSS 4, zustand, feiertagejs,
 react-day-picker; fonts Inter and JetBrains Mono (embedded).
