@@ -121,7 +121,8 @@ Data flow: UI → `usePlan` actions → `selectInput` → `computePlan` (cached 
   documented in docs/ENGINE.md §3 and switched off in `test/legacy-golden/differential.test.ts`.
 - UI changes: check in a real browser (light + dark, DE, ~1440 px and 390 px). Headless option:
   playwright-core with `/usr/bin/chromium` (scripts live outside the repo, in `~/.cache/kas-qa`).
-- Landing page: `bun run dev:landing` / `bun run build:landing` (→ `dist-landing/`). After visible app
+- Landing page: `bun run dev:landing` / `bun run build:landing` (→ `dist-landing/`). Its text sizes
+  follow the owner's shared landing-page scale (base 16px, not the app's 14px – docs/UI-GUIDE.md). After visible app
   changes re-take its screenshots: `bun run landing:screens` (fixed demo date, DE/EN × light/dark).
 - Publishing: push to `main`. `release.yml` runs typecheck, both test suites and the build, then
   publishes release `build-<n>` with `kap.html` (marked latest – the landing page links

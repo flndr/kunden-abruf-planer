@@ -106,13 +106,13 @@ function Section({ id, n, eyebrow, title, lead, children, tinted }: { id: string
               <span className="tabular rounded-md bg-surface-3 px-1.5 py-0.5 text-[11px] font-semibold text-ink">{n}</span>
               {eyebrow}
             </p>
-            <h2 id={`${id}-title`} className="mt-3 text-[clamp(30px,4.2vw,46px)] font-bold leading-[1.05] tracking-[-0.03em] text-balance">
+            <h2 id={`${id}-title`} className="mt-3 text-[clamp(30px,4vw,44px)] font-bold leading-[1.05] tracking-[-0.03em] text-balance">
               {title[0]}
               <br />
               <span className="text-ink-3">{title[1]}</span>
             </h2>
           </div>
-          <p className="max-w-xl text-[16px] leading-relaxed text-ink-2 text-pretty">{lead}</p>
+          <p className="max-w-xl text-[17px] leading-relaxed text-ink-2 text-pretty">{lead}</p>
         </div>
         {children}
       </div>
@@ -130,7 +130,7 @@ function Features({ items, icons, cols = 4 }: { items: string[][]; icons: IconNa
           </span>
           <span>
             <span className="block text-[15px] font-semibold text-ink">{title}</span>
-            <span className="mt-1 block text-sm leading-relaxed text-ink-2">{text}</span>
+            <span className="mt-1 block text-[14.5px] leading-relaxed text-ink-2">{text}</span>
           </span>
         </li>
       ))}
@@ -161,7 +161,7 @@ function Header() {
           <span className="text-[17px] font-bold tracking-tight">KAP</span>
           <span className="hidden text-[13px] text-ink-3 xl:inline">Kunden-Abruf-Planer</span>
         </a>
-        <nav aria-label="KAP" className="hidden items-center gap-5 text-[13px] text-ink-2 lg:flex">
+        <nav aria-label="KAP" className="hidden items-center gap-5 text-sm text-ink-2 lg:flex">
           {links.map(([href, label]) => (
             <a key={href} href={href} className="whitespace-nowrap hover:text-ink">
               {label}
@@ -216,13 +216,13 @@ function Hero() {
           <span aria-hidden className="size-1.5 rounded-full bg-remote" />
           {c.hero.eyebrow}
         </p>
-        <h1 id="hero-title" className="mt-4 text-[clamp(40px,6.4vw,80px)] font-bold leading-[1.0] tracking-[-0.04em]">
+        <h1 id="hero-title" className="mt-4 text-[clamp(40px,6vw,72px)] font-bold leading-[1.0] tracking-[-0.04em]">
           {c.hero.title[0]}
           <br />
           <span className="text-ink-3">{c.hero.title[1]}</span>
         </h1>
         <div className="mt-8 grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-start">
-          <p className="max-w-2xl text-[17px] leading-relaxed text-ink-2 text-pretty">
+          <p className="max-w-2xl text-[19px] leading-relaxed text-ink-2 text-pretty">
             <Rich text={c.hero.lead} />
           </p>
           <div className="flex flex-col gap-3">
@@ -234,7 +234,7 @@ function Hero() {
               <Icon name="sparkles" size={17} />
               {c.hero.tryIt}
             </a>
-            <p className="text-center text-xs text-ink-3">
+            <p className="text-center text-[13px] text-ink-3">
               {c.hero.note}{' '}
               <a href={RELEASES} className="underline underline-offset-2 hover:text-ink">
                 {c.hero.versions}
@@ -248,7 +248,7 @@ function Hero() {
           <BrowserFrame src={screen('overview', lang, theme)} alt="" width={1440} height={900} className="hidden md:mr-24 md:block" />
           <PhoneFrame src={screen('phone', lang, theme)} alt="" className="mx-auto w-[72%] max-w-[300px] md:absolute md:-bottom-6 md:right-0 md:w-[19%] md:min-w-[150px] md:max-w-none" />
         </div>
-        <p className="mt-10 flex items-center gap-1.5 text-xs text-ink-3">
+        <p className="mt-10 flex items-center gap-1.5 text-[13px] text-ink-3">
           <Icon name="info" size={13} />
           {c.hero.caption}
         </p>
@@ -294,7 +294,7 @@ function Demo() {
   };
 
   return (
-    <div className="mt-12 rounded-3xl border border-line bg-surface p-4 shadow-sm sm:p-6">
+    <div className="mt-12 rounded-3xl border border-line bg-surface p-4 text-[14px] shadow-sm sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="flex items-center gap-2 text-[15px] font-semibold">
           <Icon name="sparkles" size={16} className="text-ink-3" />
@@ -326,7 +326,7 @@ function Demo() {
         <Verdict view={view} />
         {health === 'ok' && <Tiles result={result} className="mt-6" />}
       </div>
-      <p className="mt-3 flex items-start gap-1.5 text-xs text-ink-3">
+      <p className="mt-3 flex items-start gap-1.5 text-[13px] text-ink-3">
         <Icon name="info" size={13} className="mt-px shrink-0" />
         {c.forecast.demoHint}
       </p>
@@ -368,7 +368,7 @@ function OrderPicture() {
             <span className="tabular inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-surface-3 text-[13px] font-semibold text-ink">{i + 1}</span>
             <span>
               <span className="block text-[15px] font-semibold">{title}</span>
-              <span className="mt-1 block text-sm leading-relaxed text-ink-2">{text}</span>
+              <span className="mt-1 block text-[14.5px] leading-relaxed text-ink-2">{text}</span>
             </span>
           </li>
         ))}
@@ -403,11 +403,11 @@ export function Landing() {
           <div className="mt-12 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,260px)]">
             <figure className="m-0">
               <img src={screen('calendar', lang, theme)} alt={c.calendar.shotDesktop} width={1048} height={470} loading="lazy" className="block h-auto w-full rounded-2xl border border-line shadow-pop" />
-              <figcaption className="mt-2 text-xs text-ink-3">{c.calendar.shotDesktop}</figcaption>
+              <figcaption className="mt-2 text-[13px] text-ink-3">{c.calendar.shotDesktop}</figcaption>
             </figure>
             <figure className="m-0 mx-auto w-[260px] max-w-full">
               <PhoneFrame src={screen('phone-day', lang, theme)} alt={c.calendar.shotPhone} />
-              <figcaption className="mt-2 text-center text-xs text-ink-3">{c.calendar.shotPhone}</figcaption>
+              <figcaption className="mt-2 text-center text-[13px] text-ink-3">{c.calendar.shotPhone}</figcaption>
             </figure>
           </div>
           <Features items={c.calendar.features} icons={['pencil', 'calendar', 'repeat', 'home']} />
@@ -417,7 +417,7 @@ export function Landing() {
           <OrderPicture />
           <div className="mt-8 grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <div className="rounded-2xl border border-good-line bg-good-bg p-5">
-              <p className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-2">
+              <p className="flex items-start gap-2.5 text-[14.5px] leading-relaxed text-ink-2">
                 <Icon name="checkCircle" size={18} className="mt-px shrink-0 text-good" />
                 <span>
                   <Rich text={c.math.checked} />{' '}
@@ -474,7 +474,7 @@ export function Landing() {
               <li key={title} className="rounded-2xl border border-line bg-page p-5">
                 <Icon name={(['download', 'lock', 'upload', 'github'] as const)[i]} size={18} className="text-ink-2" />
                 <p className="mt-4 text-[15px] font-semibold">{title}</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-2">{text}</p>
+                <p className="mt-1.5 text-[14.5px] leading-relaxed text-ink-2">{text}</p>
               </li>
             ))}
           </ul>
@@ -486,7 +486,7 @@ export function Landing() {
               <li key={title} className="rounded-2xl border border-line bg-surface p-5">
                 <span className="tabular inline-flex size-7 items-center justify-center rounded-full bg-primary text-[13px] font-semibold text-on-primary">{i + 1}</span>
                 <p className="mt-4 text-[15px] font-semibold">{title}</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-2">{text}</p>
+                <p className="mt-1.5 text-[14.5px] leading-relaxed text-ink-2">{text}</p>
               </li>
             ))}
           </ol>
@@ -527,7 +527,7 @@ export function Landing() {
               <span className="font-bold">KAP</span>
             </p>
             <p className="mt-2 text-sm text-ink-2">{c.footer.tagline}</p>
-            <p className="mt-1 text-xs text-ink-3">{c.footer.type}</p>
+            <p className="mt-1 text-[13px] text-ink-3">{c.footer.type}</p>
           </div>
           <nav aria-label={c.footer.source} className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-2">
             <a href={REPO} className="hover:text-ink">

@@ -6,6 +6,13 @@
 @source '../';
 @source '../../src';
 
+/* The page reads at 16px like the owner's other landing pages; the app itself stays at 14px
+   (its live demo sets that back on its own container). */
+body {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 4.5rem;

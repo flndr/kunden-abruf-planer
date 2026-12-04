@@ -89,3 +89,9 @@ It is a `<button>`: never nest it in another button, link or Segmented option. U
   the "KAP Unit Gap" face in `index.css` (`size-adjust`), identical in Inter and JetBrains Mono.
 - **Half working days** (24.12./31.12.): calendar "½" marker + half-length bar; counts use
   `dayWeight(day)` (½) – never count those days as 1.
+- **Landing page type scale** (owner, 2026-12-04): the owner's landing pages share one text size scale,
+  independent of their apps (reference: the VAEBI editor's page). Base 16px; hero headline 72px,
+  section titles 44px; leads 19px (hero) / 17px (sections); navigation 14px; buttons 15px;
+  descriptions 14.5px; smallest text 13px. The KAP app stays at 14px – the landing page's live demo
+  sets 14px on its own container so it looks exactly like the app.
+
